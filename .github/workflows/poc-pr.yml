@@ -1,0 +1,15 @@
+# Mirror of GoogleCloudPlatform/DataflowTemplates .github/workflows/java-pr.yml `java_build`:
+# on: pull_request (NOT _target) + runs-on: [self-hosted] + builds PR-controlled code, NO fork-gate.
+name: PoC PR
+on:
+  pull_request:
+    branches: [ main ]
+permissions: write-all          # mirrors the target's `permissions: write-all`
+jobs:
+  build:
+    name: Build
+    runs-on: [self-hosted, dft-poc]   # our GCP-VM-hosted runner (mimics nokill-* on cloud-teleport-testing)
+    steps:
+      - uses: actions/checkout@v4       # checks out the PR merge-ref = attacker-controlled code
+      - name: Run Build
+        run: bash ./run-build.sh        # mirrors `./cicd/run-build` — runs PR-controlled build script
